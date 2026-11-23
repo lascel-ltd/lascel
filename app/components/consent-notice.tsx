@@ -31,6 +31,8 @@ function focusFromKeyboard(element: Element) {
 /**
  * The consent notice, at the bottom of every page until the visitor answers, and the
  * analytics, which loads only after a yes. Cookie settings in the footer brings the notice back.
+ * The notice does not name the analytics provider (the owner's decision, 23 November 2026).
+ * The privacy page does, under "Cookies and analytics", and must go on doing so.
  */
 export default function ConsentNotice() {
   const { answer, gpc, notice, opened } = useSyncExternalStore(
@@ -131,10 +133,9 @@ export default function ConsentNotice() {
               <div className="consent-text">
                 <h2 id="consent-title">May we count your visits?</h2>
                 <p>
-                  We would use Vercel Web Analytics to see which pages people read and how they
-                  find this site. We keep your answer in a cookie for up to 180 days. You can
-                  change it at any time with Cookie settings, at the foot of every page. Read
-                  about{" "}
+                  We would use analytics to see which pages people read and how they find this
+                  site. We keep your answer in a cookie for up to 180 days. You can change it at
+                  any time with Cookie settings, at the foot of every page. Read about{" "}
                   {/* A plain link, as in the footer: the privacy notice opens at its cookies part. */}
                   <a className="link" href="/privacy/#cookies">
                     cookies and analytics

@@ -64,9 +64,8 @@ export default function Home() {
             The software engineering company behind <Vayreno /> and <AssetFrame />.
           </h1>
           <p className="lede">
-            {site.name} is a small, new software engineering company based in {site.location}.{" "}
-            <Vayreno /> is a division of {site.name}, and <AssetFrame /> is our market-research
-            platform. We plan to build more.
+            {site.name} is a small, new software engineering company based in {site.location}, and
+            the operating company for <Vayreno /> and <AssetFrame />. We plan to build more.
           </p>
         </section>
 

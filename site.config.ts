@@ -43,4 +43,4 @@ export const site = {
 };
 
 export const siteDescription =
-  "Lascel is a small software engineering company in London. VAYRENO, a division of Lascel, handles patient enquiries and bookings for UK private clinics. AssetFrame, also built by Lascel, is a market-research platform. More products are planned.";
+  "Lascel is a small software engineering company in London and the operating company for VAYRENO, which handles patient enquiries and bookings for UK private clinics, and AssetFrame, a market-research platform. More products are planned.";

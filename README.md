@@ -1,6 +1,6 @@
 # Lascel
 
-The website of Lascel, a software engineering company in London. [VAYRENO](https://vayreno.co.uk) is a division of Lascel, and Lascel also builds [AssetFrame](https://www.assetframe.co.uk). It is published at https://www.lascel.com.
+The website of Lascel, a software engineering company in London. Lascel is the operating company for [VAYRENO](https://vayreno.co.uk) and [AssetFrame](https://www.assetframe.co.uk). It is published at https://www.lascel.com.
 
 The site is two pages and a 404 page:
 

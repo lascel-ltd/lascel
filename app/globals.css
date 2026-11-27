@@ -1,27 +1,32 @@
 @import "tailwindcss";
 
 /*
-  Lascel. One typeface (Newsreader, self-hosted through next/font), one accent
-  colour (ink blue). The only coloured surface on the page is the VAYRENO plate.
-  Light and dark follow the visitor's system setting.
+  Lascel. One typeface (Newsreader, self-hosted through next/font) and the
+  logo's colours: black, white and greys, nothing else. The product plates
+  (VAYRENO, AssetFrame) are the only solid surfaces. Links are always
+  underlined, because no colour marks them out.
+
+  Light and dark follow the visitor's system setting until they use the switch
+  in the header, which sets data-theme on <html> (app/lib/theme.ts). The dark
+  values appear twice below, once for each route in: keep the two copies equal.
 */
 
 :root {
   color-scheme: light dark;
 
   --paper: #ffffff;
-  --ink: #16202f;
-  --ink-soft: #3b4658;
-  --muted: #5a6476;
-  --rule: #dde2ea;
-  --accent: #1e3e7b;
-  --plate: #1e3e7b;
+  --ink: #111111;
+  --ink-soft: #3d3d3d;
+  --muted: #5f5f5f;
+  --rule: #e2e2e2;
+  --accent: #111111;
+  --plate: #111111;
   --plate-ink: #ffffff;
-  --plate-soft: #d3ddf0;
+  --plate-soft: #cfcfcf;
   --plate-edge: transparent;
   --button: #ffffff;
-  --button-hover: #e6ecf7;
-  --focus: #1e3e7b;
+  --button-hover: #e5e5e5;
+  --focus: #111111;
 
   --serif: var(--font-newsreader), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --gutter: 1rem;
@@ -30,22 +35,47 @@
   --measure: 29em;
 }
 
+/* Dark, from the system setting (unless the visitor chose light with the switch). */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0d121b;
-    --ink: #e8ecf2;
-    --ink-soft: #c3cbd8;
-    --muted: #9aa4b5;
-    --rule: #263042;
-    --accent: #a9c1f2;
-    --plate: #1d355f;
+  :root:not([data-theme="light"]) {
+    --paper: #0b0b0b;
+    --ink: #f2f2f2;
+    --ink-soft: #c8c8c8;
+    --muted: #9e9e9e;
+    --rule: #2a2a2a;
+    --accent: #f2f2f2;
+    --plate: #1a1a1a;
     --plate-ink: #ffffff;
-    --plate-soft: #c9d6ee;
-    --plate-edge: rgb(255 255 255 / 0.1);
-    --button: #f2f5fa;
-    --button-hover: #d9e2f2;
-    --focus: #a9c1f2;
+    --plate-soft: #bdbdbd;
+    --plate-edge: rgb(255 255 255 / 0.14);
+    --button: #f2f2f2;
+    --button-hover: #d4d4d4;
+    --focus: #f2f2f2;
   }
+}
+
+/* Dark, chosen with the switch. Same values as above. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0b0b0b;
+  --ink: #f2f2f2;
+  --ink-soft: #c8c8c8;
+  --muted: #9e9e9e;
+  --rule: #2a2a2a;
+  --accent: #f2f2f2;
+  --plate: #1a1a1a;
+  --plate-ink: #ffffff;
+  --plate-soft: #bdbdbd;
+  --plate-edge: rgb(255 255 255 / 0.14);
+  --button: #f2f2f2;
+  --button-hover: #d4d4d4;
+  --focus: #f2f2f2;
+}
+
+/* Light, chosen with the switch: the values in :root apply. */
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 @media (min-width: 40rem) {
@@ -217,6 +247,59 @@
     text-decoration-thickness: 2px;
   }
 
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.25rem;
+  }
+
+  /* The light and dark switch: looks like the Contact link beside it. */
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 1.0625rem;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* The button names the mode it switches to. */
+  .theme-label-to-light {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .theme-label-to-dark {
+    display: none;
+  }
+
+  :root[data-theme="dark"] .theme-label-to-light {
+    display: inline;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-label-to-dark {
+      display: none;
+    }
+
+    :root:not([data-theme="light"]) .theme-label-to-light {
+      display: inline;
+    }
+  }
+
+  /* Without JavaScript the switch cannot work, so it is not shown. */
+  @media (scripting: none) {
+    .theme-toggle {
+      display: none;
+    }
+  }
+
   @media (min-width: 64rem) {
     .site-header {
       padding-block: 1.625rem;
@@ -258,7 +341,11 @@
     line-height: 1.45;
   }
 
-  /* Home: VAYRENO, the one coloured surface */
+  /* Home: the products, each on a solid plate */
+
+  .plate + .plate {
+    margin-top: clamp(0.75rem, 1.5vw, 1.25rem);
+  }
 
   .plate {
     margin-inline: calc(-1 * var(--bleed));
@@ -283,6 +370,11 @@
     font-weight: 500;
     line-height: 1;
     letter-spacing: 0.04em;
+  }
+
+  /* The spacing above suits VAYRENO's capitals. A name in mixed case is set tight, like the h1. */
+  .plate h2.product-name {
+    letter-spacing: -0.01em;
   }
 
   .plate .tagline {
@@ -585,6 +677,7 @@
 
   .skip-link,
   .site-nav,
+  .theme-toggle,
   .cookie-settings,
   .consent-slot {
     display: none;

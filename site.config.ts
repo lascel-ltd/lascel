@@ -27,14 +27,20 @@ export const site = {
   registeredDetails: null as string | null,
 
   /** The date the privacy notice last changed, as YYYY-MM-DD. Also used in the sitemap. */
-  lastUpdated: "2026-11-20",
+  lastUpdated: "2026-11-27",
 
   vayreno: {
     name: "VAYRENO",
     url: "https://vayreno.co.uk",
     displayUrl: "vayreno.co.uk",
   },
+
+  assetframe: {
+    name: "AssetFrame",
+    url: "https://www.assetframe.co.uk",
+    displayUrl: "assetframe.co.uk",
+  },
 };
 
 export const siteDescription =
-  "Lascel is a small software engineering company in London. VAYRENO, a division of Lascel, handles patient enquiries and bookings for UK private clinics. More products are planned.";
+  "Lascel is a small software engineering company in London. VAYRENO, a division of Lascel, handles patient enquiries and bookings for UK private clinics. AssetFrame, also built by Lascel, is a market-research platform. More products are planned.";

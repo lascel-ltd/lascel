@@ -5,7 +5,7 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",
-  description: "What the Lascel website does with information about you: analytics only if you agree, one cookie to remember your answer, and no forms.",
+  description: "What the Lascel website does with information about you: analytics only if you agree, one cookie to remember your answer, your light or dark choice kept on your device, and no forms.",
   path: "/privacy/",
 });
 
@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
   app/components/consent-notice.tsx: change them together. How long Vercel
   keeps the figures comes from Vercel's "Pricing for Web Analytics" page (the
   reporting window of each plan): check it if Vercel changes the windows.
+  "Light and dark mode" describes app/lib/theme.ts: change them together.
   It must always give a way to contact us: the address in site.config.ts, or
   the VAYRENO website when the address is null.
 */
@@ -75,6 +76,10 @@ export default function Privacy() {
         <h2>What the site does not do</h2>
         <ul>
           <li>It sets no cookies, except one that remembers your answer about analytics.</li>
+          <li>
+            It stores nothing else on your device, except your choice of light or dark mode if you
+            use the switch at the top of the page.
+          </li>
           <li>It runs no analytics unless you agree to it.</li>
           <li>
             It loads no scripts, fonts or images from other websites. Everything on it is served
@@ -136,6 +141,15 @@ export default function Privacy() {
           say yes with Cookie settings.
         </p>
 
+        <h2 id="theme">Light and dark mode</h2>
+        <p>
+          The site follows your device&rsquo;s light or dark setting. If you use the switch at the top
+          of the page, your browser remembers your choice in its local storage, under the name
+          lascel_theme. It holds only &ldquo;light&rdquo; or &ldquo;dark&rdquo;. It is not a cookie,
+          it is never sent to us, and it stays until you clear your browser&rsquo;s data for this
+          site. We store it only because you asked the site to remember your choice.
+        </p>
+
         <h2>If you email us</h2>
         <p>
           If you email us, we use your email address and your message to reply to you and to deal
@@ -170,7 +184,11 @@ export default function Privacy() {
 
         <h2>Other websites</h2>
         <p>
-          This site links to <VayrenoLink /> and to the Information Commissioner&rsquo;s Office.
+          This site links to <VayrenoLink />,{" "}
+          <a className="link" href={site.assetframe.url}>
+            <Breakable text={site.assetframe.displayUrl} />
+          </a>{" "}
+          and the Information Commissioner&rsquo;s Office.
           Those websites are separate and have their own privacy notices.
         </p>
       </div>

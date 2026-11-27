@@ -5,6 +5,7 @@ import ConsentNotice from "./components/consent-notice";
 import SiteFooter from "./components/site-footer";
 import SiteHeader from "./components/site-header";
 import { homeTitle, shareImage } from "./lib/metadata";
+import { themeScript } from "./lib/theme";
 import "./globals.css";
 
 // Downloaded at build time and served from this site: visitors' browsers never contact Google.
@@ -38,7 +39,7 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d121b" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
   ],
 };
 
@@ -50,7 +51,16 @@ export default function RootLayout({
   return (
     // data-scroll-behavior: globals.css scrolls smoothly within a page. This tells Next.js to
     // jump, not glide, to the top when it opens another page, so a page never opens part-way down.
-    <html lang="en-GB" className={newsreader.variable} data-scroll-behavior="smooth">
+    // suppressHydrationWarning: the theme script below may set data-theme before React starts.
+    <html
+      lang="en-GB"
+      className={newsreader.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

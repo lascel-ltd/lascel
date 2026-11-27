@@ -17,6 +17,15 @@ export const metadata: Metadata = pageMetadata({ path: "/" });
   Answering calls, inviting past enquirers back and response times are
   Conditional in the register, and reporting (C-06) may only appear beside its
   metric definitions, so none of them is on this page.
+
+  AssetFrame (added 27 Nov 2026 at the owner's request: Lascel builds it too).
+  - The tagline is AssetFrame's own share description on assetframe.co.uk.
+  - "A market-research platform that combines data, analysis and AI-assisted
+    reports." is the owner's approved wording (his LinkedIn, 27 Nov 2026).
+  - The Snapshot and Pro sentence and "It is not personal advice." come from
+    assetframe.co.uk's own page description. Keep the not-advice line: it is
+    market research, never a recommendation to a person.
+  No performance figures, accuracy rates or returns, ever.
 */
 
 const organization = {
@@ -37,6 +46,10 @@ function Vayreno() {
   );
 }
 
+function AssetFrame() {
+  return <span translate="no">{site.assetframe.name}</span>;
+}
+
 export default function Home() {
   return (
     <>
@@ -48,11 +61,12 @@ export default function Home() {
       <div className="wrap">
         <section className="hero">
           <h1>
-            The software engineering company behind <Vayreno />.
+            The software engineering company behind <Vayreno /> and <AssetFrame />.
           </h1>
           <p className="lede">
             {site.name} is a small, new software engineering company based in {site.location}.{" "}
-            <Vayreno /> is a division of {site.name} and our first product. We plan to build more.
+            <Vayreno /> is a division of {site.name}, and <AssetFrame /> is our market-research
+            platform. We plan to build more.
           </p>
         </section>
 
@@ -77,6 +91,28 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="assetframe" className="plate" aria-labelledby="assetframe-title">
+          <div className="columns">
+            <div>
+              <h2 id="assetframe-title" className="product-name" translate="no">
+                {site.assetframe.name}
+              </h2>
+              <p className="tagline">Next-session market intelligence, scored after the fact.</p>
+            </div>
+            <div className="body">
+              <p>A market-research platform that combines data, analysis and AI-assisted reports.</p>
+              <p>
+                It gives a free Snapshot and a full Pro report for each instrument, and grades every
+                registered prediction against the actual market afterwards. It is not personal
+                advice.
+              </p>
+              <a className="button" href={site.assetframe.url}>
+                Visit <Breakable text={site.assetframe.displayUrl} />
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section id="contact" className="section" aria-labelledby="contact-title">
           <div className="columns">
             <h2 id="contact-title">Contact</h2>
@@ -93,6 +129,10 @@ export default function Home() {
                     way to get in touch, at{" "}
                     <a className="link" href={site.vayreno.url}>
                       <Breakable text={site.vayreno.displayUrl} />
+                    </a>
+                    . For <AssetFrame />, see{" "}
+                    <a className="link" href={site.assetframe.url}>
+                      <Breakable text={site.assetframe.displayUrl} />
                     </a>
                     .
                   </p>

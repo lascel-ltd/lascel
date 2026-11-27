@@ -1,13 +1,13 @@
 # Lascel
 
-The website of Lascel, a software engineering company in London. [VAYRENO](https://vayreno.co.uk) is a division of Lascel. It is published at https://www.lascel.com.
+The website of Lascel, a software engineering company in London. [VAYRENO](https://vayreno.co.uk) is a division of Lascel, and Lascel also builds [AssetFrame](https://www.assetframe.co.uk). It is published at https://www.lascel.com.
 
 The site is two pages and a 404 page:
 
-- `/`: what Lascel is, a short section on VAYRENO with a link to its website, and contact.
+- `/`: what Lascel is, short sections on VAYRENO and AssetFrame with links to their websites, and contact.
 - `/privacy/`: what the site does with visitors' information.
 
-It is a fully static build. There is no server and no form, and nothing is loaded from another website. The font (Newsreader) is downloaded at build time and served from the site itself. Vercel Web Analytics counts visits only after a visitor agrees, and the site's one cookie remembers that answer (see "Cookies and analytics" below).
+It is a fully static build. There is no server and no form, and nothing is loaded from another website. The font (Newsreader) is downloaded at build time and served from the site itself. Vercel Web Analytics counts visits only after a visitor agrees, and the site's one cookie remembers that answer (see "Cookies and analytics" below). A switch in the header changes between light and dark mode; if a visitor uses it, their choice is kept in local storage as `lascel_theme`.
 
 ## Tech stack
 
@@ -85,21 +85,23 @@ The site counts visits with Vercel Web Analytics, and only after the visitor agr
 
 ## How it works
 
-- `site.config.ts` holds the values that may change: the address, contact email, registered details and the VAYRENO link.
+- `site.config.ts` holds the values that may change: the address, contact email, registered details and the VAYRENO and AssetFrame links.
 - `app/layout.tsx` is the root layout: the font, the site-wide metadata, the skip link, the header, the footer and the consent notice.
 - `app/page.tsx` is the home page and its Organization structured data. `app/privacy/page.tsx` is the privacy notice. `app/not-found.tsx` is the 404 page, which the build writes to `out/404.html`; Vercel serves it for any missing path.
 - `app/lib/metadata.ts` builds each page's title, description, canonical link and share cards. The share picture is `public/og.png` (1200 by 630 pixels); replace that file to change it.
 - `app/robots.ts` and `app/sitemap.ts` are written to `out/robots.txt` and `out/sitemap.xml` at build time.
 - `app/favicon.ico`, `app/icon.png` and `app/apple-icon.png` are the icons, made from the existing Lascel "L" mark; Next.js adds the matching tags. `public/lascel-logo.png` is the wordmark, used as the logo in the structured data.
-- `app/globals.css` holds the colours (light and dark, following the visitor's system setting), the type and the layout.
+- `app/globals.css` holds the colours (black, white and greys, as in the logo; light and dark follow the visitor's system setting until they use the switch), the type and the layout.
+- `app/lib/theme.ts` and `app/components/theme-toggle.tsx` are the light and dark switch. A tiny inline script in `app/layout.tsx` applies a stored choice before the page is drawn.
 - `next.config.ts` turns on the static export, writes each page as `<path>/index.html` (`trailingSlash: true`) and serves images unoptimised, since there is no image server.
 - `scripts/preview.mjs` serves `out/` locally for checking a build.
 
 ## Rules for the content
 
 - Every statement about VAYRENO comes from VAYRENO's approved wording and must pass its claims register: no results, figures, client names, testimonials, prices, guarantees or urgency, and nothing clinical.
+- AssetFrame is described only with the wording in `app/page.tsx`: no performance figures, accuracy rates, returns or advice.
 - Name no other company or product.
-- Keep the privacy notice true. If the site ever adds another cookie, a form, other analytics, a resource from another website or a different host, or changes how the consent notice or the analytics work, change the notice in the same commit.
+- Keep the privacy notice true. If the site ever adds another cookie, other local storage, a form, other analytics, a resource from another website or a different host, or changes how the consent notice or the analytics work, change the notice in the same commit.
 - Plain UK English, short sentences, no hype words, no em dashes.
 
 ## Project structure

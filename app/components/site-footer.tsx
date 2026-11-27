@@ -23,6 +23,11 @@ export default function SiteFooter() {
                 </a>
               </li>
               <li>
+                <a href={site.assetframe.url} translate="no">
+                  {site.assetframe.name}
+                </a>
+              </li>
+              <li>
                 {/* A plain link, not <Link>: the new page opens at the top with keyboard focus there too. */}
                 <a href="/privacy/">Privacy</a>
               </li>
